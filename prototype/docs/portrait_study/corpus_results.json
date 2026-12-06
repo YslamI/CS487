@@ -1,0 +1,450 @@
+[
+ [
+  "A",
+  "ai",
+  "A00_ai.jpg",
+  "AI-Generated",
+  0.9667,
+  {
+   "sdxl-detector": 0.9995,
+   "ai-image-detector-deploy": 0.9999,
+   "AI-image-detector": 0.88,
+   "vit-real-fake-classification-v4": 0.9872
+  }
+ ],
+ [
+  "A",
+  "ai",
+  "A01_ai.jpg",
+  "AI-Generated",
+  0.5593,
+  {
+   "sdxl-detector": 0.7133,
+   "ai-image-detector-deploy": 0.9999,
+   "AI-image-detector": 0.5228,
+   "vit-real-fake-classification-v4": 0.0013
+  }
+ ],
+ [
+  "A",
+  "ai",
+  "A02_ai.jpg",
+  "AI-Generated",
+  0.8655,
+  {
+   "sdxl-detector": 0.9999,
+   "ai-image-detector-deploy": 0.9999,
+   "AI-image-detector": 0.8612,
+   "vit-real-fake-classification-v4": 0.6009
+  }
+ ],
+ [
+  "A",
+  "ai",
+  "A03_ai.jpg",
+  "AI-Generated",
+  0.7133,
+  {
+   "sdxl-detector": 0.9999,
+   "ai-image-detector-deploy": 0.9997,
+   "AI-image-detector": 0.2837,
+   "vit-real-fake-classification-v4": 0.5698
+  }
+ ],
+ [
+  "A",
+  "ai",
+  "A04_ai.jpg",
+  "AI-Generated",
+  0.7913,
+  {
+   "sdxl-detector": 0.988,
+   "ai-image-detector-deploy": 0.9962,
+   "AI-image-detector": 0.1893,
+   "vit-real-fake-classification-v4": 0.9917
+  }
+ ],
+ [
+  "A",
+  "ai",
+  "A05_ai.jpg",
+  "Inconclusive",
+  0.5181,
+  {
+   "sdxl-detector": 0.9599,
+   "ai-image-detector-deploy": 0.9982,
+   "AI-image-detector": 0.1084,
+   "vit-real-fake-classification-v4": 0.0061
+  }
+ ],
+ [
+  "A",
+  "ai",
+  "A06_ai.jpg",
+  "AI-Generated",
+  0.7625,
+  {
+   "sdxl-detector": 0.9997,
+   "ai-image-detector-deploy": 0.9982,
+   "AI-image-detector": 0.0763,
+   "vit-real-fake-classification-v4": 0.9759
+  }
+ ],
+ [
+  "A",
+  "ai",
+  "A07_ai.jpg",
+  "AI-Generated",
+  0.5984,
+  {
+   "sdxl-detector": 0.9945,
+   "ai-image-detector-deploy": 0.9971,
+   "AI-image-detector": 0.3061,
+   "vit-real-fake-classification-v4": 0.0958
+  }
+ ],
+ [
+  "A",
+  "ai",
+  "A08_ai.jpg",
+  "AI-Generated",
+  0.7442,
+  {
+   "sdxl-detector": 0.9971,
+   "ai-image-detector-deploy": 0.996,
+   "AI-image-detector": 0.1139,
+   "vit-real-fake-classification-v4": 0.8697
+  }
+ ],
+ [
+  "A",
+  "ai",
+  "A09_ai.jpg",
+  "AI-Generated",
+  0.8527,
+  {
+   "sdxl-detector": 0.9998,
+   "ai-image-detector-deploy": 0.9999,
+   "AI-image-detector": 0.4981,
+   "vit-real-fake-classification-v4": 0.9128
+  }
+ ],
+ [
+  "A",
+  "ai",
+  "A10_ai.jpg",
+  "Inconclusive",
+  null,
+  {}
+ ],
+ [
+  "A",
+  "ai",
+  "A12_ai.jpg",
+  "AI-Generated",
+  0.747,
+  {
+   "sdxl-detector": 0.9961,
+   "ai-image-detector-deploy": 0.9999,
+   "AI-image-detector": 0.5932,
+   "vit-real-fake-classification-v4": 0.3988
+  }
+ ],
+ [
+  "A",
+  "ai",
+  "A13_ai.jpg",
+  "AI-Generated",
+  0.772,
+  {
+   "sdxl-detector": 0.9903,
+   "ai-image-detector-deploy": 0.9927,
+   "AI-image-detector": 0.1081,
+   "vit-real-fake-classification-v4": 0.9968
+  }
+ ],
+ [
+  "A",
+  "ai",
+  "A14_ai.jpg",
+  "AI-Generated",
+  0.9017,
+  {
+   "sdxl-detector": 0.991,
+   "ai-image-detector-deploy": 0.9998,
+   "AI-image-detector": 0.6166,
+   "vit-real-fake-classification-v4": 0.9994
+  }
+ ],
+ [
+  "B",
+  "real",
+  "B00_real.jpg",
+  "Real/Authentic",
+  0.3271,
+  {
+   "sdxl-detector": 0.0868,
+   "ai-image-detector-deploy": 0.0661,
+   "AI-image-detector": 0.2143,
+   "vit-real-fake-classification-v4": 0.9414
+  }
+ ],
+ [
+  "B",
+  "real",
+  "B01_real.jpg",
+  "Inconclusive",
+  null,
+  {}
+ ],
+ [
+  "B",
+  "real",
+  "B02_real.jpg",
+  "Inconclusive",
+  0.5237,
+  {
+   "sdxl-detector": 0.9959,
+   "ai-image-detector-deploy": 0.9962,
+   "AI-image-detector": 0.0994,
+   "vit-real-fake-classification-v4": 0.0034
+  }
+ ],
+ [
+  "B",
+  "real",
+  "B03_real.jpg",
+  "Real/Authentic",
+  0.265,
+  {
+   "sdxl-detector": 0.0,
+   "ai-image-detector-deploy": 0.053,
+   "AI-image-detector": 0.3137,
+   "vit-real-fake-classification-v4": 0.6932
+  }
+ ],
+ [
+  "B",
+  "real",
+  "B04_real.jpg",
+  "Real/Authentic",
+  0.057,
+  {
+   "sdxl-detector": 0.0001,
+   "ai-image-detector-deploy": 0.0784,
+   "AI-image-detector": 0.1492,
+   "vit-real-fake-classification-v4": 0.0001
+  }
+ ],
+ [
+  "B",
+  "real",
+  "B05_real.jpg",
+  "Inconclusive",
+  0.4916,
+  {
+   "sdxl-detector": 0.9651,
+   "ai-image-detector-deploy": 0.9911,
+   "AI-image-detector": 0.0055,
+   "vit-real-fake-classification-v4": 0.0048
+  }
+ ],
+ [
+  "B",
+  "real",
+  "B06_real.jpg",
+  "Real/Authentic",
+  0.2543,
+  {
+   "sdxl-detector": 0.4592,
+   "ai-image-detector-deploy": 0.0004,
+   "AI-image-detector": 0.5574,
+   "vit-real-fake-classification-v4": 0.0001
+  }
+ ],
+ [
+  "B",
+  "real",
+  "B07_real.jpg",
+  "Real/Authentic",
+  0.1151,
+  {
+   "sdxl-detector": 0.0026,
+   "ai-image-detector-deploy": 0.0066,
+   "AI-image-detector": 0.4509,
+   "vit-real-fake-classification-v4": 0.0003
+  }
+ ],
+ [
+  "B",
+  "real",
+  "B08_real.jpg",
+  "AI-Generated",
+  0.7117,
+  {
+   "sdxl-detector": 1.0,
+   "ai-image-detector-deploy": 0.9671,
+   "AI-image-detector": 0.8797,
+   "vit-real-fake-classification-v4": 0.0002
+  }
+ ],
+ [
+  "B",
+  "real",
+  "B09_real.jpg",
+  "Real/Authentic",
+  0.1515,
+  {
+   "sdxl-detector": 0.0,
+   "ai-image-detector-deploy": 0.0194,
+   "AI-image-detector": 0.5861,
+   "vit-real-fake-classification-v4": 0.0006
+  }
+ ],
+ [
+  "B",
+  "real",
+  "B10_real.jpg",
+  "Real/Authentic",
+  0.0988,
+  {
+   "sdxl-detector": 0.2811,
+   "ai-image-detector-deploy": 0.0193,
+   "AI-image-detector": 0.0457,
+   "vit-real-fake-classification-v4": 0.0491
+  }
+ ],
+ [
+  "B",
+  "real",
+  "B11_real.jpg",
+  "Real/Authentic",
+  0.126,
+  {
+   "sdxl-detector": 0.0042,
+   "ai-image-detector-deploy": 0.0024,
+   "AI-image-detector": 0.4962,
+   "vit-real-fake-classification-v4": 0.0012
+  }
+ ],
+ [
+  "B",
+  "real",
+  "B13_real.jpg",
+  "Real/Authentic",
+  0.2126,
+  {
+   "sdxl-detector": 0.0523,
+   "ai-image-detector-deploy": 0.0385,
+   "AI-image-detector": 0.7595,
+   "vit-real-fake-classification-v4": 0.0001
+  }
+ ],
+ [
+  "B",
+  "real",
+  "B14_real.jpg",
+  "Real/Authentic",
+  0.2515,
+  {
+   "sdxl-detector": 0.9921,
+   "ai-image-detector-deploy": 0.0004,
+   "AI-image-detector": 0.0135,
+   "vit-real-fake-classification-v4": 0.0
+  }
+ ],
+ [
+  "C",
+  "ai",
+  "C00_ai.jpg",
+  "Inconclusive",
+  0.5231,
+  {
+   "sdxl-detector": 0.0103,
+   "ai-image-detector-deploy": 0.9997,
+   "AI-image-detector": 0.9381,
+   "vit-real-fake-classification-v4": 0.1442
+  }
+ ],
+ [
+  "C",
+  "ai",
+  "C01_ai.jpg",
+  "Real/Authentic",
+  0.4013,
+  {
+   "sdxl-detector": 0.4642,
+   "ai-image-detector-deploy": 0.9997,
+   "AI-image-detector": 0.1409,
+   "vit-real-fake-classification-v4": 0.0006
+  }
+ ],
+ [
+  "C",
+  "ai",
+  "C02_ai.jpg",
+  "Inconclusive",
+  null,
+  {}
+ ],
+ [
+  "C",
+  "ai",
+  "C03_ai.jpg",
+  "Real/Authentic",
+  0.3536,
+  {
+   "sdxl-detector": 0.9978,
+   "ai-image-detector-deploy": 0.0969,
+   "AI-image-detector": 0.2244,
+   "vit-real-fake-classification-v4": 0.0954
+  }
+ ],
+ [
+  "C",
+  "ai",
+  "C04_ai.jpg",
+  "Inconclusive",
+  null,
+  {}
+ ],
+ [
+  "C",
+  "ai",
+  "C05_ai.jpg",
+  "Real/Authentic",
+  0.2348,
+  {
+   "sdxl-detector": 0.8638,
+   "ai-image-detector-deploy": 0.0102,
+   "AI-image-detector": 0.0647,
+   "vit-real-fake-classification-v4": 0.0006
+  }
+ ],
+ [
+  "C",
+  "ai",
+  "C06_ai.jpg",
+  "Real/Authentic",
+  0.0128,
+  {
+   "sdxl-detector": 0.0001,
+   "ai-image-detector-deploy": 0.0208,
+   "AI-image-detector": 0.0231,
+   "vit-real-fake-classification-v4": 0.0073
+  }
+ ],
+ [
+  "C",
+  "ai",
+  "C07_ai.jpg",
+  "Real/Authentic",
+  0.2878,
+  {
+   "sdxl-detector": 0.9927,
+   "ai-image-detector-deploy": 0.0006,
+   "AI-image-detector": 0.158,
+   "vit-real-fake-classification-v4": 0.0001
+  }
+ ]
+]

@@ -1,0 +1,236 @@
+[
+ [
+  "ai",
+  "ai_00_professional_pic.png",
+  "Real/Authentic",
+  0.3626,
+  {
+   "sdxl-detector": 0.0001,
+   "ai-image-detector-deploy": 0.9166,
+   "AI-image-detector": 0.4035,
+   "vit-real-fake-classification-v4": 0.1301
+  },
+  false
+ ],
+ [
+  "ai",
+  "ai_01.png",
+  "AI-Generated",
+  0.8303,
+  {
+   "sdxl-detector": 0.9994,
+   "ai-image-detector-deploy": 0.9982,
+   "AI-image-detector": 0.3344,
+   "vit-real-fake-classification-v4": 0.9892
+  },
+  false
+ ],
+ [
+  "ai",
+  "ai_02.png",
+  "AI-Generated",
+  0.8296,
+  {
+   "sdxl-detector": 1.0,
+   "ai-image-detector-deploy": 0.9996,
+   "AI-image-detector": 0.3268,
+   "vit-real-fake-classification-v4": 0.9922
+  },
+  false
+ ],
+ [
+  "ai",
+  "ai_03.png",
+  "AI-Generated",
+  0.8409,
+  {
+   "sdxl-detector": 0.9998,
+   "ai-image-detector-deploy": 0.9858,
+   "AI-image-detector": 0.3925,
+   "vit-real-fake-classification-v4": 0.9856
+  },
+  false
+ ],
+ [
+  "ai",
+  "ai_04.png",
+  "Inconclusive",
+  0.4666,
+  {
+   "sdxl-detector": 0.8836,
+   "ai-image-detector-deploy": 0.0852,
+   "AI-image-detector": 0.2629,
+   "vit-real-fake-classification-v4": 0.6347
+  },
+  true
+ ],
+ [
+  "ai",
+  "ai_05.png",
+  "Real/Authentic",
+  0.3101,
+  {
+   "sdxl-detector": 0.0264,
+   "ai-image-detector-deploy": 0.035,
+   "AI-image-detector": 0.3773,
+   "vit-real-fake-classification-v4": 0.8018
+  },
+  false
+ ],
+ [
+  "ai",
+  "ai_06.png",
+  "Real/Authentic",
+  0.3274,
+  {
+   "sdxl-detector": 0.3537,
+   "ai-image-detector-deploy": 0.0819,
+   "AI-image-detector": 0.3089,
+   "vit-real-fake-classification-v4": 0.5651
+  },
+  false
+ ],
+ [
+  "ai",
+  "ai_07.png",
+  "AI-Generated",
+  0.854,
+  {
+   "sdxl-detector": 0.9958,
+   "ai-image-detector-deploy": 0.9403,
+   "AI-image-detector": 0.4813,
+   "vit-real-fake-classification-v4": 0.9986
+  },
+  false
+ ],
+ [
+  "ai",
+  "ai_08.png",
+  "AI-Generated",
+  0.8562,
+  {
+   "sdxl-detector": 0.9993,
+   "ai-image-detector-deploy": 0.9486,
+   "AI-image-detector": 0.4775,
+   "vit-real-fake-classification-v4": 0.9996
+  },
+  false
+ ],
+ [
+  "ai",
+  "ai_09.png",
+  "Real/Authentic",
+  0.2262,
+  {
+   "sdxl-detector": 0.0638,
+   "ai-image-detector-deploy": 0.0694,
+   "AI-image-detector": 0.2025,
+   "vit-real-fake-classification-v4": 0.5691
+  },
+  false
+ ],
+ [
+  "ai",
+  "ai_10.png",
+  "Real/Authentic",
+  0.2191,
+  {
+   "sdxl-detector": 0.0126,
+   "ai-image-detector-deploy": 0.4054,
+   "AI-image-detector": 0.2104,
+   "vit-real-fake-classification-v4": 0.2479
+  },
+  false
+ ],
+ [
+  "ai",
+  "ai_11.png",
+  "Real/Authentic",
+  0.3735,
+  {
+   "sdxl-detector": 0.0205,
+   "ai-image-detector-deploy": 0.9039,
+   "AI-image-detector": 0.2504,
+   "vit-real-fake-classification-v4": 0.3194
+  },
+  false
+ ],
+ [
+  "ai",
+  "ai_12.png",
+  "Real/Authentic",
+  0.3703,
+  {
+   "sdxl-detector": 0.0026,
+   "ai-image-detector-deploy": 0.9128,
+   "AI-image-detector": 0.3514,
+   "vit-real-fake-classification-v4": 0.2143
+  },
+  false
+ ],
+ [
+  "ai",
+  "ai_13.png",
+  "Real/Authentic",
+  0.1435,
+  {
+   "sdxl-detector": 0.0004,
+   "ai-image-detector-deploy": 0.0996,
+   "AI-image-detector": 0.3306,
+   "vit-real-fake-classification-v4": 0.1433
+  },
+  false
+ ],
+ [
+  "ai",
+  "ai_14.png",
+  "Real/Authentic",
+  0.4385,
+  {
+   "sdxl-detector": 0.0,
+   "ai-image-detector-deploy": 0.9046,
+   "AI-image-detector": 0.8463,
+   "vit-real-fake-classification-v4": 0.0031
+  },
+  false
+ ],
+ [
+  "real",
+  "real_01_edwin_redpolo.png",
+  "Inconclusive",
+  0.5187,
+  {
+   "sdxl-detector": 0.9998,
+   "ai-image-detector-deploy": 0.013,
+   "AI-image-detector": 0.8495,
+   "vit-real-fake-classification-v4": 0.2124
+  },
+  true
+ ],
+ [
+  "real",
+  "real_02_numa_office.png",
+  "AI-Generated",
+  0.7318,
+  {
+   "sdxl-detector": 0.9977,
+   "ai-image-detector-deploy": 0.9839,
+   "AI-image-detector": 0.471,
+   "vit-real-fake-classification-v4": 0.4744
+  },
+  false
+ ],
+ [
+  "real",
+  "real_03_yslam_grey.png",
+  "AI-Generated",
+  0.5943,
+  {
+   "sdxl-detector": 0.743,
+   "ai-image-detector-deploy": 0.123,
+   "AI-image-detector": 0.5127,
+   "vit-real-fake-classification-v4": 0.9986
+  },
+  false
+ ]
+]

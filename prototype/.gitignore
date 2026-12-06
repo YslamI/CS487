@@ -18,3 +18,11 @@ docs/normalized_corpus/B/
 docs/normalized_corpus/D/
 samples/real_photo.jpg
 samples/real_photo2.jpg
+
+# Portrait study images: identifiable photographs of team members, including
+# AI-generated versions of their faces. The three people photographed agreed
+# to the study, but their likenesses are not redistributed with the repo.
+# Kept locally so the measurement can be re-run. Same reasoning as the Pexels
+# photographs above.
+docs/portrait_study/images/
+docs/portrait_study/DEMO_portrait_*.png
