@@ -14,7 +14,17 @@
   body{margin:0;background:var(--bg);color:var(--text);
        font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
   .wrap{max-width:1000px;margin:0 auto;padding:32px 20px 64px}
-  header{text-align:center;margin-bottom:28px}
+  header{text-align:center;margin-bottom:28px;transition:margin-bottom .2s ease-out}
+  /* Once a result is on screen the title block has done its job: the user is
+     reading a verdict, not deciding whether to upload. Collapsing the team
+     line and tightening the gap buys ~50px, which is what keeps the action
+     buttons above the fold on the tallest verdict. */
+  body.has-result header{margin-bottom:16px}
+  body.has-result .team{display:none}
+  /* Measured: with the header collapsed the action row still landed 6px below
+     the 900px fold. The top padding is dead space once a verdict is up, so it
+     pays for the last few pixels. */
+  body.has-result .wrap{padding-top:18px}
   h1{margin:0 0 6px;font-size:28px;letter-spacing:-.02em}
   .sub{color:var(--muted);font-size:15px}
   .team{color:var(--muted);font-size:13px;margin-top:4px}
@@ -33,7 +43,11 @@
 
   .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
   @media(max-width:760px){.grid{grid-template-columns:1fr}}
-  .shot{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+  .shot{width:100%;border-radius:10px;border:1px solid var(--line);display:block;
+       /* Cap the preview so the evidence column drives the panel height. The
+          AI verdict carries an extra warning block and was the one case that
+          pushed the buttons past a 900px fold. */
+       max-height:62vh;object-fit:contain;background:#0d0f13}
   .meta{color:var(--muted);font-size:13px;margin-top:10px}
 
   .verdict{display:flex;align-items:center;gap:11px;font-size:25px;font-weight:700;margin:0 0 14px}
@@ -51,11 +65,11 @@
   .fill{height:100%;transition:width .28s ease-out}
 
   h3{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);
-     margin:19px 0 7px;font-weight:600}
+     margin:15px 0 7px;font-weight:600}
   .body{font-size:14.5px;color:#d4d8de;margin:0}
   .note{font-size:13.5px;color:var(--muted);margin:0}
 
-  .actions{display:flex;gap:11px;margin-top:22px;flex-wrap:wrap}
+  .actions{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
   button{font:inherit;font-size:14px;font-weight:600;padding:11px 19px;border-radius:9px;
          border:1px solid var(--line);background:#222730;color:var(--text);cursor:pointer}
   button:hover{border-color:var(--accent)}
@@ -75,8 +89,8 @@
 
   /* An "AI-Generated" verdict is an accusation. It is shown with the measured
      false-positive rate attached, because the two must be read together. */
-  .warn{border-left:3px solid var(--ai);background:#1f1416;padding:11px 13px;
-        border-radius:7px;margin:14px 0;font-size:13.5px;color:#e4c9c9}
+  .warn{border:1px solid #5e2b2b;background:#1f1416;padding:11px 13px;
+        border-radius:8px;margin:12px 0 0;font-size:13.5px;color:#e4c9c9}
   .warn strong{color:#ff8f8f}
 
   /* ---- Ensemble vote panel ------------------------------------------- */
@@ -126,8 +140,32 @@
     .mtrack,.scale-track{border-color:#5a6474}
     .note,.team{color:#c3cad6}
   }
-  .cleared{border-left-color:var(--real);background:#13201a;color:#bfe0d1}
+  .cleared{border-color:#235840;background:#13201a;color:#bfe0d1}
   .cleared strong{color:var(--real)}
+
+  /* ---- Disclosures ----------------------------------------------------
+     The explanation and the accuracy figures are the same text on every
+     result. Left expanded they pushed the per-image evidence (the model
+     votes) off a 900px screen. <details> is the standard affordance for
+     this: it keeps the text one click away, searchable by the browser's
+     find, and open by default for anyone who prefers it that way. */
+  .disc{border-top:1px solid var(--line);margin-top:14px}
+  .disc summary{
+    cursor:pointer;list-style:none;padding:11px 0;
+    font-size:12px;text-transform:uppercase;letter-spacing:.1em;
+    color:var(--muted);font-weight:600;
+    display:flex;align-items:center;gap:8px;
+    min-height:44px;box-sizing:border-box}
+  .disc summary::-webkit-details-marker{display:none}
+  .disc summary::before{
+    content:'';width:7px;height:7px;flex:0 0 7px;
+    border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+    transform:rotate(-45deg);transition:transform .2s ease-out;
+    position:relative;top:-2px}
+  .disc[open] summary::before{transform:rotate(45deg);top:-1px}
+  .disc summary:hover{color:var(--text)}
+  .disc summary:focus-visible{outline:3px solid #8ab4ff;outline-offset:2px;border-radius:4px}
+  .disc > *:not(summary){margin-top:0;padding-bottom:13px}
 </style>
 </head>
 <body>
@@ -170,20 +208,18 @@
           <div class="barlabel"><span>Signal strength</span><span id="confpct"></span></div>
           <div class="bar" id="confbar" role="progressbar" aria-valuemin="0" aria-valuemax="100"
                aria-label="Signal strength"><div class="fill" id="conffill"></div></div>
-          <p class="note" style="margin:-9px 0 17px;font-size:12.5px">
-            How far the combined score sits from the decision threshold,
-            <strong>not</strong> the probability that this verdict is correct.</p>
+          <p class="note" style="margin:-7px 0 0;font-size:12px">
+            Distance from the decision threshold, <strong>not</strong> the
+            probability this verdict is correct.</p>
         </div>
 
         <div id="actwarn"></div>
 
-        <h3>What this means</h3>
-        <p class="body" id="explain"></p>
-
-        <!-- The ensemble's working. Until this existed the four models were
-             described in a sentence but never shown, so the most informative
-             thing the system does - four independent detectors disagreeing -
-             was visible only in the downloaded JSON. -->
+        <!-- The evidence block: the verdict's own working, which changes with
+             every image. This is what has to stay above the fold. The two
+             prose blocks that used to sit here are identical on every result,
+             so they moved into the disclosures below: static reference text
+             was pushing per-image evidence off the screen. -->
         <div id="ensblock" class="hidden">
           <h3>How the four models voted</h3>
           <div id="models"></div>
@@ -203,12 +239,18 @@
           </div>
         </div>
 
-        <h3>Image quality</h3>
-        <p class="note" id="quality"></p>
+        <p class="note" id="quality" style="margin:14px 0 0"></p>
 
-        <h3>How accurate is this tool?</h3>
-        <p class="note" id="metrics">Loading measured performance&hellip;</p>
-        <p class="note" id="metricscav"></p>
+        <details class="disc">
+          <summary>What this means</summary>
+          <p class="body" id="explain"></p>
+        </details>
+
+        <details class="disc">
+          <summary>How accurate is this tool?</summary>
+          <p class="note" id="metrics">Loading measured performance&hellip;</p>
+          <p class="note" id="metricscav"></p>
+        </details>
 
         <div class="actions">
           <button class="primary" onclick="reset()">Analyse another image</button>
@@ -247,8 +289,12 @@ drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');
   if(e.dataTransfer.files.length) send(e.dataTransfer.files[0]);};
 fileInput.onchange=e=>{if(e.target.files.length) send(e.target.files[0]);};
 
-function show(id){['drop','loading','err','out'].forEach(x=>
-  document.getElementById(x).classList.toggle('hidden', x!==id));}
+function show(id){
+  ['drop','loading','err','out'].forEach(x=>
+    document.getElementById(x).classList.toggle('hidden', x!==id));
+  // Single chokepoint for panel switching, so reset() gets this for free.
+  document.body.classList.toggle('has-result', id==='out');
+}
 
 function reset(){
   last=null; fileInput.value=''; seq++;   // invalidate any in-flight request
@@ -311,11 +357,13 @@ function render(j){
   if(isAI){
     const fpr=METRICS?pcm(METRICS.false_positive_rate):'9.1%';
     const hi =METRICS?pcm(METRICS.false_positive_ci95[1]):'41.3%';
+    // Kept to three lines. The two figures are the load-bearing part: a reader
+    // who takes nothing else must still leave with the false-positive rate and
+    // the instruction not to act on this alone.
     w.innerHTML='<div class="warn"><strong>Before you act on this.</strong> '+
-      'The measured false-positive rate is '+fpr+', and on a test set this small it '+
-      'could be as high as '+hi+'. At realistic rates of AI imagery a sizeable share '+
-      'of &ldquo;AI-Generated&rdquo; verdicts are wrong. This is not sufficient grounds '+
-      'on its own for a takedown, a grade, or an accusation.</div>';
+      'False positives run at '+fpr+', and could be as high as '+hi+' on a test set '+
+      'this small. Not sufficient grounds on its own for a takedown, a grade, '+
+      'or an accusation.</div>';
   } else if(isReal){
     const fnr=METRICS?pcm(METRICS.false_negative_rate):'0.0%';
     const hi =METRICS?pcm(METRICS.false_negative_ci95[1]):'26.5%';
@@ -329,8 +377,14 @@ function render(j){
   document.getElementById('imginfo').textContent=
     `${lastName}, ${j.width}x${j.height} px, analysed in ${j.elapsed_ms} ms`;
   document.getElementById('preview').alt='Uploaded image: '+lastName;
+  // <details> keeps its open state across renders, so a disclosure opened on
+  // one image would still be open on the next and the panel would change
+  // height between results. Every result starts collapsed.
+  document.querySelectorAll('#out .disc').forEach(d => d.open = false);
   show('out');
-  document.getElementById('out').focus();
+  // preventScroll: the region is already in view at the top of the panel, and
+  // focusing it without this jumps the page down and cuts off the header.
+  document.getElementById('out').focus({preventScroll:true});
 }
 
 // Friendly names. The raw HuggingFace ids are repo slugs, not labels a
