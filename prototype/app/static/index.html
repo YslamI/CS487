@@ -13,7 +13,11 @@
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);
        font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-  .wrap{max-width:1000px;margin:0 auto;padding:32px 20px 64px}
+  /* 1000px was sized for a card that no longer exists: on a 1920px screen it
+     left 460px of empty margin either side and the result read as a narrow
+     strip. 1240px brings body text to ~64ch, still inside the 65-75ch range,
+     and lets the image grow instead of floating in its own column. */
+  .wrap{max-width:1240px;margin:0 auto;padding:32px 20px 64px}
   header{text-align:center;margin-bottom:28px;transition:margin-bottom .2s ease-out}
   /* Once a result is on screen the title block has done its job: the user is
      reading a verdict, not deciding whether to upload. Collapsing the team
@@ -61,8 +65,13 @@
   #out:focus{outline:none}
   #out:focus-visible{outline:3px solid #8ab4ff;outline-offset:4px;border-radius:6px}
 
-  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
-  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  /* The image column takes the extra width. Evidence text stays near 60ch
+     rather than stretching with the viewport, and the preview gets bigger,
+     which is what the extra space is actually worth spending on. */
+  .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+        gap:34px;align-items:start}
+  @media(max-width:1100px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}}
+  @media(max-width:760px){.grid{grid-template-columns:1fr;gap:22px}}
   .shot{width:100%;border-radius:10px;border:1px solid var(--line);display:block;
        /* Cap the preview so the evidence column drives the panel height. The
           AI verdict carries an extra warning block and was the one case that
@@ -114,10 +123,17 @@
   .warn strong{color:#ff8f8f}
 
   /* ---- Ensemble vote panel ------------------------------------------- */
-  .mrow{display:flex;align-items:center;gap:10px;margin:7px 0}
-  .mname{flex:1 1 auto;min-width:0;font-size:12.5px;color:var(--muted);
+  /* Grid, not flex: these are four columns that must line up ACROSS rows. With
+     flex each row sized itself independently, so the tracks started at four
+     different x positions and the shared 0.50 line stopped being shared, which
+     is the whole point of showing four bars together. #models owns the columns
+     so every row inherits identical geometry. */
+  #models{display:grid;grid-template-columns:max-content 1fr max-content max-content;
+          gap:7px 10px;align-items:center}
+  .mrow{display:contents}
+  .mname{min-width:0;font-size:12.5px;color:var(--muted);
          white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .mtrack{flex:0 0 150px;height:16px;background:#0d0f13;border:1px solid var(--line);
+  .mtrack{height:16px;background:#0d0f13;border:1px solid var(--line);
           border-radius:4px;position:relative;overflow:hidden}
   /* Threshold line sits at 50% inside every row, so four bars read against
      one shared reference rather than against each other. */
@@ -127,8 +143,9 @@
                  width:1px;background:rgba(255,255,255,.42)}
   .mfill{height:100%;border-radius:3px 0 0 3px;transition:width .28s ease-out;
          min-width:3px}
-  .mval{flex:0 0 50px;text-align:right;font-size:12.5px;font-variant-numeric:tabular-nums}
-  .mverd{flex:0 0 38px;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+  .mval{text-align:right;font-size:12.5px;font-variant-numeric:tabular-nums}
+  .mverd{font-size:11px;text-transform:uppercase;letter-spacing:.04em;
+         min-width:34px}
 
   /* ---- The four detectors, left column ------------------------------- */
   .tag{display:inline-block;font-size:10.5px;padding:2px 7px;border-radius:999px;
