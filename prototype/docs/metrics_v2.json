@@ -1,0 +1,56 @@
+{
+  "high_quality": {
+    "tp": 12,
+    "tn": 12,
+    "fp": 0,
+    "fn": 0,
+    "inc": 4,
+    "refused": 0,
+    "n": 24,
+    "acc": 100.0,
+    "fpr": 0.0,
+    "fnr": 0.0,
+    "total": 28
+  },
+  "degraded": {
+    "tp": 0,
+    "tn": 6,
+    "fp": 0,
+    "fn": 5,
+    "inc": 5,
+    "refused": 0,
+    "n": 11,
+    "acc": 54.5,
+    "fpr": 0.0,
+    "fnr": 100.0,
+    "total": 16
+  },
+  "overall": {
+    "tp": 12,
+    "tn": 18,
+    "fp": 0,
+    "fn": 5,
+    "inc": 9,
+    "refused": 0,
+    "n": 35,
+    "acc": 85.7,
+    "fpr": 0.0,
+    "fnr": 29.4,
+    "total": 44
+  },
+  "invalid": {
+    "tp": 0,
+    "tn": 0,
+    "fp": 0,
+    "fn": 0,
+    "inc": 0,
+    "refused": 6,
+    "n": 0,
+    "acc": 0,
+    "fpr": 0,
+    "fnr": 0,
+    "total": 6
+  },
+  "latency_median_ms": 107,
+  "latency_p95_ms": 114
+}

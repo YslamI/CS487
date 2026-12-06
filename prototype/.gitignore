@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+venv/
+env/
+.pytest_cache/
+.idea/
+.vscode/
+e2e_results.json
+*.egg-info/
+
+# Authentic photographs sourced from Pexels. Pexels' Terms prohibit
+# distributing their content on a "Standalone" basis, and they define that to
+# include content changed only by resizing or cropping - which is exactly our
+# normalization. Kept locally so the tests run; not redistributed.
+docs/normalized_corpus/B/
+docs/normalized_corpus/D/
+samples/real_photo.jpg
+samples/real_photo2.jpg

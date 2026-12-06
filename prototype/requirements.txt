@@ -1,0 +1,11 @@
+# Veritas — AI-Generated Image Detector
+# Versions are pinned to what the reported measurements were produced with.
+# Python 3.12 was used for development.
+
+fastapi==0.165.2
+uvicorn==0.55.0
+python-multipart==0.0.34   # required by FastAPI for multipart file uploads
+pillow==13.0.0
+numpy==2.5.5
+torch==2.15.0
+transformers==5.26.0
