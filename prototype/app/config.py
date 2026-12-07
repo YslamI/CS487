@@ -98,6 +98,42 @@ ENSEMBLE_MODELS = [
     "date3k2/vit-real-fake-classification-v4",
 ]
 
+# --- Ensemble weights (recalibrated, see docs/portrait_study) -------------
+# The ensemble is a WEIGHTED mean, not a plain average.
+#
+# The original equal-weight mean was calibrated on a corpus with no AI
+# portraits. Measured against 18 portraits generated from team members' real
+# photographs, it scored 27.8% (5 of 18) - worse than two of its own members
+# used alone, because two models that were right were outvoted by two that
+# were wrong.
+#
+# ai-image-detector-deploy carries weight 3 because it was the single
+# strongest member on the portrait set. Weights are keyed by model name in
+# detector.py, so reordering ENSEMBLE_MODELS cannot silently reassign them.
+#
+# Selected by cross-validation, NOT by fitting the whole set: 200 random
+# 50/50 splits, config chosen on the train half only and scored on the held-
+# out half. Tuned 67.6% vs 60.1% baseline, +7.5 points, better in 163 of 200
+# splits. Measured effect at [1,3,1,1] @ 0.45:
+#
+#     corpus(32)      78.1% -> 78.1%   (unchanged)
+#     portraits(18)   27.8% -> 61.1%
+#     combined(50)    60.0% -> 72.0%
+#
+# TRADEOFF, recorded deliberately: on the corpus alone, false positives rise
+# from 2 to 3. The threshold note below states that the LOWEST false positive
+# rate is preferred, because wrongly flagging a real photograph is the
+# higher-severity error. This config accepts one additional corpus FP in
+# exchange for portrait FPs falling from 3 to 1, a net improvement from 5 to
+# 4 across all 50 images. On the corpus considered in isolation it is a small
+# regression on the error class the design weights most heavily.
+ENSEMBLE_WEIGHTS = {
+    "sdxl-detector": 1,
+    "ai-image-detector-deploy": 3,
+    "AI-image-detector": 1,
+    "vit-real-fake-classification-v4": 1,
+}
+
 # Mean AI-score at or above this is treated as AI-generated.
 #
 # Chosen by sweeping 0.15-0.90 against subsets A-D of the 50-file corpus
@@ -118,7 +154,14 @@ ENSEMBLE_MODELS = [
 # not transfer to photorealistic imagery, which scores substantially higher.
 # This is recorded as a finding: detection thresholds are specific to the
 # content domain they were calibrated on.
-AI_DECISION_THRESHOLD = 0.50
+# RECALIBRATED to 0.45 alongside ENSEMBLE_WEIGHTS above. The 0.50 value
+# documented in this note was correct for the EQUAL-weight ensemble; the
+# weighted mean shifts the score distribution, and 0.45 was selected with it
+# by the same cross-validation procedure. Under the new weights only 1 of 50
+# images falls within the abstention band of 0.45, so the band costs almost
+# no coverage. The reasoning below about preferring a low false positive rate
+# still stands and is discussed in the ENSEMBLE_WEIGHTS tradeoff note.
+AI_DECISION_THRESHOLD = 0.45
 
 # --- Ensemble integrity (Design Report 5.2) ------------------------------
 # The calibration above (thresholds, abstention band, measured accuracy) is

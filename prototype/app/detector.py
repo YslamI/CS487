@@ -286,7 +286,16 @@ def analyze(raw: bytes, filename: str) -> Result:
         )
 
     values = list(per_model.values())
-    mean_ai = sum(values) / len(values)
+
+    # Weighted mean, not a plain average. Weights are keyed by model name
+    # rather than position, so a change to ENSEMBLE_MODELS ordering cannot
+    # silently reassign them. See config.ENSEMBLE_WEIGHTS for the measurement.
+    # Unknown members default to weight 1 rather than raising: an unweighted
+    # vote is a safe fallback, and a KeyError here would take down a request
+    # over a configuration gap.
+    weights = [C.ENSEMBLE_WEIGHTS.get(name, 1) for name in per_model]
+    mean_ai = sum(w * v for w, v in zip(weights, values)) / sum(weights)
+
     spread = max(values) - min(values)
 
     votes_ai = sum(1 for v in values if v >= C.AI_DECISION_THRESHOLD)

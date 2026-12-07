@@ -509,8 +509,14 @@ class TestDecisionAndAbstention(DecisionLogicBase):
         self.assertFalse(r.inconclusive)
 
     def test_mean_inside_the_band_abstains(self):
-        """mean 0.52, band 0.05 around 0.50 -> inconclusive."""
-        r = self.run_analyze([0.52, 0.52, 0.52, 0.52])
+        """A mean just inside the band around the threshold -> inconclusive.
+
+        Derived from the configured threshold rather than hardcoded, so that
+        recalibrating AI_DECISION_THRESHOLD does not silently invalidate this
+        test. (It previously assumed 0.50.)
+        """
+        inside = C.AI_DECISION_THRESHOLD + (C.DECISION_MARGIN_BAND * 0.4)
+        r = self.run_analyze([inside] * 4)
         self.assertTrue(r.inconclusive)
         self.assertEqual(r.label, C.LABEL_INCONCLUSIVE)
         self.assertIn("too close to call", r.quality_note)
@@ -567,8 +573,14 @@ class TestDecisionAndAbstention(DecisionLogicBase):
         self.assertAlmostEqual(unan.raw_scores["model_agreement"], 1.0)
 
     def test_votes_use_the_threshold_not_the_mean(self):
-        r = self.run_analyze([0.49, 0.51, 0.99, 0.01])
-        self.assertAlmostEqual(r.raw_scores["mean_ai_score"], 0.5)
+        """Votes are counted against the threshold, not against the mean.
+
+        Scores straddle the configured threshold two-and-two, so agreement is
+        0.5 even though the individual values are far apart. Derived from the
+        threshold rather than hardcoded around 0.50.
+        """
+        t = C.AI_DECISION_THRESHOLD
+        r = self.run_analyze([t - 0.01, t + 0.01, t + 0.49, t - 0.44])
         self.assertAlmostEqual(r.raw_scores["model_agreement"], 0.5)
 
     def test_per_model_scores_are_keyed_by_bare_model_name(self):
