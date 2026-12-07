@@ -26,3 +26,8 @@ samples/real_photo2.jpg
 # photographs above.
 docs/portrait_study/images/
 docs/portrait_study/DEMO_portrait_*.png
+
+# Secrets. This repo is published publicly (YslamI/CS487); a token committed
+# here would be live the moment it is pushed.
+.env
+.env.*
