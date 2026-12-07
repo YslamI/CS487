@@ -60,6 +60,7 @@ the lower figure. Section 4.2 of the Final Report covers this in full.
 |---|---|
 | **Final Report** | [docs/reports/TeamVeritas-FinalReport.pdf](docs/reports/TeamVeritas-FinalReport.pdf) |
 | **Presentation** | [docs/reports/Veritas_Presentation.pdf](docs/reports/Veritas_Presentation.pdf) · [.pptx](docs/reports/Veritas_Presentation.pptx) |
+| **Video presentation** (14:24) | [docs/reports/Video-Presentation.mp4](docs/reports/Video-Presentation.mp4) |
 
 Supporting documents carried forward from earlier phases of the project:
 

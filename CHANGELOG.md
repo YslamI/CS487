@@ -70,6 +70,7 @@ here.
 - Root README rewritten as an entry point. It previously opened with Analysis
   Report prose and gave a visitor no orientation; that content is preserved in
   [ANALYSIS_REPORT.md](ANALYSIS_REPORT.md).
-- Final Report and presentation added under [docs/reports/](docs/reports/).
+- Final Report, slide deck and video presentation added under
+  [docs/reports/](docs/reports/).
 - `.env` added to `.gitignore`. This repository is public, so a token committed
   in one would be live on push.
