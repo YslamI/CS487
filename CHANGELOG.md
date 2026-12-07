@@ -67,10 +67,12 @@ here.
 
 ### Repository documentation
 
-- Root README rewritten as an entry point. It previously opened with Analysis
-  Report prose and gave a visitor no orientation; that content is preserved in
-  [ANALYSIS_REPORT.md](ANALYSIS_REPORT.md).
-- Final Report, slide deck and video presentation added under
-  [docs/reports/](docs/reports/).
+- Root README rewritten as an entry point. It previously opened with a
+  narrative of the four user categories and gave a visitor no orientation; that
+  content now lives at
+  [prototype/docs/user-categories-and-requirements.md](prototype/docs/user-categories-and-requirements.md).
+- Every submitted project document added under [docs/reports/](docs/reports/):
+  the Analysis Report, Test Plan, Design Report, Implementation Plan, Final
+  Report, slide deck and video presentation, each as submitted.
 - `.env` added to `.gitignore`. This repository is public, so a token committed
   in one would be live on push.

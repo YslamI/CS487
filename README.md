@@ -54,20 +54,19 @@ EXIF. A one-line rule checking only image width scored 28 of 28 without looking
 at the pictures. We re-encoded both groups identically, re-measured, and report
 the lower figure. Section 4.2 of the Final Report covers this in full.
 
-## Final project deliverables
+## Project documents
 
-| Document | File |
-|---|---|
-| **Final Report** | [docs/reports/TeamVeritas-FinalReport.pdf](docs/reports/TeamVeritas-FinalReport.pdf) |
-| **Presentation** | [docs/reports/Veritas_Presentation.pdf](docs/reports/Veritas_Presentation.pdf) · [.pptx](docs/reports/Veritas_Presentation.pptx) |
-| **Video presentation** (14:24) | [docs/reports/Video-Presentation.mp4](docs/reports/Video-Presentation.mp4) |
+Every document submitted for this project, as submitted.
 
-Supporting documents carried forward from earlier phases of the project:
-
-| Document | File |
-|---|---|
-| Analysis Report (user categories, requirements) | [ANALYSIS_REPORT.md](ANALYSIS_REPORT.md) |
-| Test Plan | [TEST_PLAN.md](TEST_PLAN.md) |
+| Document | Submitted | File |
+|---|---|---|
+| Analysis Report | 22 Sep 2026 | [Analysis-Report.pdf](docs/reports/Analysis-Report.pdf) |
+| Test Plan | 5 Oct 2026 | [Test-Plan.pdf](docs/reports/Test-Plan.pdf) · [markdown](TEST_PLAN.md) |
+| Design Report | 31 Oct 2026 | [Design-Report.pdf](docs/reports/Design-Report.pdf) |
+| Implementation Plan | 10 Nov 2026 | [Implementation-Plan.pdf](docs/reports/Implementation-Plan.pdf) |
+| **Final Report** | 6 Dec 2026 | [TeamVeritas-FinalReport.pdf](docs/reports/TeamVeritas-FinalReport.pdf) |
+| **Presentation** | 6 Dec 2026 | [PDF](docs/reports/Veritas_Presentation.pdf) · [PowerPoint](docs/reports/Veritas_Presentation.pptx) |
+| **Video presentation** (14:24) | 6 Dec 2026 | [Video-Presentation.mp4](docs/reports/Video-Presentation.mp4) |
 
 ## Repository structure
 
@@ -82,6 +81,7 @@ Supporting documents carried forward from earlier phases of the project:
 | [prototype/docs/STRESS_FINDINGS.md](prototype/docs/STRESS_FINDINGS.md) | Adversarial testing: rotation, resizing, model dropout |
 | [prototype/docs/portrait_study/](prototype/docs/portrait_study/) | Post-submission measurement on AI portraits of real people |
 | [prototype/DECISION_MODEL.md](prototype/DECISION_MODEL.md) | How each threshold was chosen |
+| [prototype/docs/user-categories-and-requirements.md](prototype/docs/user-categories-and-requirements.md) | The four user categories and the requirements each one motivates |
 | [testdata/](testdata/) | Test data specification and manifest |
 
 ## Running it
